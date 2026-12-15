@@ -18,7 +18,7 @@ def read_data():
     return df
 
 with st.sidebar:
-    to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
+    to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres,default=df)
     for column in colonnes_filtres:
         if df[column].nunique() < 10:
             user_cat_input = st.multiselect('',
