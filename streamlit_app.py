@@ -18,22 +18,16 @@ df = read_data()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
+colonnes_filtres=['Annee','StatutEOAP','EtablissementValideur_FR','ModeleRevue','Bouquet']
+
 to_filter_columns = st.multiselect("Filter dataframe on", df.columns)
-for column in to_filter_columns:
-    if is_categorical_dtype(df[column]) or df[column].nunique() < 10:
-        user_cat_input = right.multiselect(
-            f"Values for {column}",
+for column in colonnes_filtres:
+    if df[column].nunique() < 10:
+        user_cat_input = st.multiselect(
             df[column].unique(),
             default=list(df[column].unique()),
         )
-
-df_valide_sans_frais['DOI'].nunique()
-
-annee_choice = st.selectbox('',df['Annee'])
-statut_choice = st.selectbox('',df['StatutEOAP'])
-etablissement_choice = st.selectbox('',df['EtablissementValideur_FR'])
-modele_choice = st.selectbox('',df['ModeleRevue'])
-bouquet_choice = st.selectbox('',df['Bouquet'])
+        df = df[df[column].isin(user_cat_input)]
 
 st.header('Volume de publications par année et statut EOAP')
 volume = pd.DataFrame(df[['Annee','StatutEOAP']].groupby('Annee').value_counts()).sort_values(by=['Annee','StatutEOAP'])
