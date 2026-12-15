@@ -3,3 +3,4 @@ supabase
 pandas
 plotly.express
 streamlit
+streamlit-dynamic-filters
