@@ -18,16 +18,17 @@ def read_data():
     return df
 
 with st.sidebar:
-    to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres,default=df)
+    to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
     for column in colonnes_filtres:
         if df[column].nunique() < 10:
+            filtre=True
             user_cat_input = st.multiselect('',
                 df[column].unique(),
                 default=list(df[column].unique()),
             )
             df = df[df[column].isin(user_cat_input)]
-
-df = read_data()
+if not filtre:
+    df = read_data()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
