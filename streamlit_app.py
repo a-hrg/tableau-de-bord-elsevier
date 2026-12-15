@@ -25,6 +25,11 @@ df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
 
 df_valide_sans_frais['DOI'].nunique()
 
+annee_choice = st.selectbox('',df['Annee'])
+statut_choice = st.selectbox('',df['StatutEOAP'])
+etablissement_choice = st.selectbox('',df['EtablissementValideur_FR'])
+modele_choice = st.selectbox('',df['ModeleRevue'])
+bouquet_choice = st.selectbox('',df['Bouquet'])
 
 st.header('Volume de publications par année et statut EOAP')
 volume = pd.DataFrame(df[['Annee','StatutEOAP']].groupby('Annee').value_counts()).sort_values(by=['Annee','StatutEOAP'])
