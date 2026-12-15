@@ -16,19 +16,17 @@ def read_data():
     response = supabase.table('elsevier_db').select("*").execute()
     df = pd.DataFrame(response.data)
     return df
+df = read_data()
 
 with st.sidebar:
     to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
     for column in colonnes_filtres:
         if df[column].nunique() < 10:
-            filtre=True
             user_cat_input = st.multiselect('',
                 df[column].unique(),
                 default=list(df[column].unique()),
             )
             df = df[df[column].isin(user_cat_input)]
-if not filtre:
-    df = read_data()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
