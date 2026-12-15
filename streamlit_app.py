@@ -12,7 +12,12 @@ supabase: Client = create_client(
 
 colonnes_filtres=['Annee','StatutEOAP','EtablissementValideur_FR','ModeleRevue','Bouquet']
 
-def filtre(df):
+def read_data():
+    response = supabase.table('elsevier_db').select("*").execute()
+    df = pd.DataFrame(response.data)
+    return df
+
+with st.sidebar:
     to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
     for column in colonnes_filtres:
         if df[column].nunique() < 10:
@@ -22,13 +27,7 @@ def filtre(df):
             )
             df = df[df[column].isin(user_cat_input)]
 
-def read_data():
-    response = supabase.table('elsevier_db').select("*").execute()
-    df = pd.DataFrame(response.data)
-    return df
-
 df = read_data()
-df = filtre(df)
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
