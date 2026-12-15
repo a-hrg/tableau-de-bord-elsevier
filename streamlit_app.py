@@ -22,7 +22,7 @@ to_filter_columns = st.multiselect("Filter dataframe on", df.columns)
 for column in to_filter_columns:
     if is_categorical_dtype(df[column]) or df[column].nunique() < 10:
         user_cat_input = right.multiselect(
-            f"Values for {colu mn}",
+            f"Values for {column}",
             df[column].unique(),
             default=list(df[column].unique()),
         )
