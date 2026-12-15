@@ -9,17 +9,17 @@ supabase: Client = create_client(
     st.secrets["SUPABASE_KEY"]
 )
 
-df_valide=df[(df['StatutEOAP'])=='Validé']
-df_valide[['APCRemise']]=df_valide[['APCRemise']].fillna('')
-df_valide_sans_frais=df_valide[(df_valide['APCRemise'])=='']
-df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
-
 def read_data():
     response = supabase.table('elsevier_db').select("*").execute()
     df = pd.DataFrame(response.data)
     return df
 
 df = read_data()
+
+df_valide=df[(df['StatutEOAP'])=='Validé']
+df_valide[['APCRemise']]=df_valide[['APCRemise']].fillna('')
+df_valide_sans_frais=df_valide[(df_valide['APCRemise'])=='']
+df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
 
 dynamic_filters = DynamicFilters(df=df, filters=['Annee', 'StatutEOAP', 'ModeleRevue', 'Bouquet', 'EtablissementValideur_FR'])
 dynamic_filters.display_filters(location='sidebar')
