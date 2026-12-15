@@ -2,6 +2,7 @@ import pandas as pd
 import json
 import plotly.express as px
 import streamlit as st
+from streamlit_dynamic_filters import DynamicFilters
 from supabase import create_client, Client
 
 supabase: Client = create_client(
