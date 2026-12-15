@@ -20,7 +20,7 @@ st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
 colonnes_filtres=['Annee','StatutEOAP','EtablissementValideur_FR','ModeleRevue','Bouquet']
 
-to_filter_columns = st.multiselect("Filter dataframe on", df.columns)
+to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
 for column in colonnes_filtres:
     if df[column].nunique() < 10:
         user_cat_input = st.multiselect(
