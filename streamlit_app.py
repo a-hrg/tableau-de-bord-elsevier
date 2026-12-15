@@ -24,7 +24,6 @@ df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
 
 dynamic_filters = DynamicFilters(df=df, filters=['Annee', 'StatutEOAP', 'ModeleRevue', 'Bouquet', 'EtablissementValideur_FR'])
 dynamic_filters.display_filters(location='sidebar')
-dynamic_filters.display_df()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
@@ -108,8 +107,9 @@ st.plotly_chart(fig_bouquets)
 st.header('Evolution du prix catalogue moyen par modèle de revue et par an')
 evolution_prix = pd.DataFrame(df_valide[['Annee','ModeleRevue','APCListPrice']])
 evolution_prix=evolution_prix.groupby(['Annee','ModeleRevue']).mean(numeric_only=True)
+evolution_prix=evolution_prix.reset_index()
 
-fig_evol_prix = px.line(evolution_prix.reset_index(), x="Annee", y="APCListPrice",
+fig_evol_prix = px.line(evolution_prix, x="Annee", y="APCListPrice",
              color="ModeleRevue", hover_data=['APCListPrice'])
 
 fig_evol_prix.update_xaxes(range=['2024','2026'],dtick=1)
