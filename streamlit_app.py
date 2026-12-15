@@ -18,10 +18,14 @@ df = read_data()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
-df_valide=df[(df['StatutEOAP'])=='Validé']
-df_valide[['APCRemise']]=df_valide[['APCRemise']].fillna('')
-df_valide_sans_frais=df_valide[(df_valide['APCRemise'])=='']
-df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
+to_filter_columns = st.multiselect("Filter dataframe on", df.columns)
+for column in to_filter_columns:
+    if is_categorical_dtype(df[column]) or df[column].nunique() < 10:
+        user_cat_input = right.multiselect(
+            f"Values for {colu mn}",
+            df[column].unique(),
+            default=list(df[column].unique()),
+        )
 
 df_valide_sans_frais['DOI'].nunique()
 
