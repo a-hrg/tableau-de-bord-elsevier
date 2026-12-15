@@ -28,7 +28,7 @@ def read_data():
     return df
 
 df = read_data()
-df = st.dataframe(filtre(df))
+df = filtre(df)
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
