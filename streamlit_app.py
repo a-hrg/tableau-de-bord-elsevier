@@ -23,7 +23,7 @@ colonnes_filtres=['Annee','StatutEOAP','EtablissementValideur_FR','ModeleRevue',
 to_filter_columns = st.multiselect("Filter dataframe on", colonnes_filtres)
 for column in colonnes_filtres:
     if df[column].nunique() < 10:
-        user_cat_input = st.multiselect(
+        user_cat_input = st.multiselect('',
             df[column].unique(),
             default=list(df[column].unique()),
         )
