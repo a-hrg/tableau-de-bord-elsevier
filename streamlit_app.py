@@ -9,23 +9,21 @@ supabase: Client = create_client(
     st.secrets["SUPABASE_KEY"]
 )
 
-
-colonnes_filtres=['Annee','StatutEOAP','EtablissementValideur_FR','ModeleRevue','Bouquet']
+df_valide=df[(df['StatutEOAP'])=='Validé']
+df_valide[['APCRemise']]=df_valide[['APCRemise']].fillna('')
+df_valide_sans_frais=df_valide[(df_valide['APCRemise'])=='']
+df_valide_remise=df_valide[(df_valide['APCRemise'])!='']
 
 def read_data():
     response = supabase.table('elsevier_db').select("*").execute()
     df = pd.DataFrame(response.data)
     return df
+
 df = read_data()
 
-with st.sidebar:
-    for column in colonnes_filtres:
-        if df[column].nunique() < 10:
-            user_cat_input = st.multiselect({column},
-                df[column].unique(),
-                default=list(df[column].unique()),
-            )
-            df = df[df[column].isin(user_cat_input)]
+dynamic_filters = DynamicFilters(df=df, filters=['Annee', 'StatutEOAP', 'ModeleRevue', 'Bouquet', 'EtablissementValideur_FR'])
+dynamic_filters.display_filters(location='sidebar')
+dynamic_filters.display_df()
 
 st.title("Accord Elsevier - données 01/01/24 - 14/10/26")
 
